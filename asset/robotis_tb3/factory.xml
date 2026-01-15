@@ -1,0 +1,65 @@
+<mujoco model="factory">
+    <option timestep="0.005" gravity="0 0 -9.81"
+            integrator="RK4" solver="PGS" />
+
+    <visual>
+        <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" />
+        
+        <rgba fog="0.10 0.12 0.14 1" />
+        
+        <global azimuth="120" elevation="-20" />
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="gradient"
+                 rgb1="0.05 0.08 0.12" rgb2="0.25 0.27 0.30"
+                 width="512" height="3072" />
+
+        <material name="floor_mat" rgba="0.6 0.6 0.6 1" reflectance="0.3" />
+
+        <texture name="kmu_logo_tex" type="2d" file="Signature_KMU.png" />
+        
+        <material name="logo_mat" texture="kmu_logo_tex" texuniform="true" />
+    </asset>
+
+    <worldbody>
+        <light pos="0 0 8" dir="0 0 -1" directional="true" />
+
+        <!-- 바닥을 z = 0 에 둔다 -->
+        <geom name="floor_base" type="plane" size="8 6 0.05" pos="0 0 0" material="floor_mat" />
+
+        <!-- 로고: 바닥 위에 아주 얇게 깔기 (살짝만 위로) 
+        <geom name="floor_logo"
+              type="box"
+              pos="0 0 0.001"
+              size="1.5 1.5 0.0005"
+              material="logo_mat" />
+              -->
+
+        <!-- 벽: 바닥(z=0)에서 위로 2m 정도 올라가도록 (center z=1, half-height=1) -->
+        <geom name="wall_front"
+              type="box"
+              pos="0 6 1"
+              size="8 0.1 1"
+              rgba="0.18 0.20 0.3 1" />
+        
+        <geom name="wall_back"
+              type="box"
+              pos="0 -6 1"
+              size="8 0.1 1"
+              rgba="0.18 0.20 0.3 1" />
+        
+        <geom name="wall_left"
+              type="box"
+              pos="-8 0 1"
+              size="0.1 6 1"
+              rgba="0.18 0.20 0.3 1" />
+        
+        <geom name="wall_right"
+              type="box"
+              pos="8 0 1"
+              size="0.1 6 1"
+              rgba="0.18 0.20 0.3 1" />
+
+    </worldbody>
+</mujoco>
